@@ -1,0 +1,21 @@
+﻿# Rust
+/src-tauri/target
+**/*.rs.bk
+
+# Node
+/node_modules
+/dist
+
+# IDE / OS
+.vscode/
+.idea/
+*.suo
+*.user
+Thumbs.db
+.DS_Store
+
+# Env
+.env
+.env.local
+
+.devin/config.local.json

@@ -1,0 +1,60 @@
+[package]
+name = "phatos-lab"
+version = "2.0.0"
+description = "Phatos Lab v2.0 - Editor RAW professionale basato su Tauri 2 + Rust"
+authors = ["Phatos Lab"]
+license = "MIT"
+repository = ""
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+anyhow = "1.0"
+
+# Modulo Catalog - Database
+rusqlite = { version = "0.32", features = ["bundled"] }
+chrono = "0.4"
+
+# Modulo Image Pipeline
+image = { version = "0.25", features = ["jpeg", "png", "webp", "tiff", "bmp", "ico", "hdr", "exr"] }
+rayon = "1.10"
+
+# Modulo AI Bridge
+reqwest = { version = "0.12", features = ["json"] }
+
+# Modulo Export
+mozjpeg-sys = "2.0"
+webp = "0.2"
+jpeg-encoder = "0.5"
+
+# Modulo File System Watcher
+notify = "6.1"
+
+# Tracciamento errori
+thiserror = "1.0"
+base64 = "0.22"
+
+[dev-dependencies]
+tempfile = "3.8"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+# Riduce la pressione di memoria su LLVM durante la compilazione di crate
+# enormi come `windows` (dipendenza transitiva di wry/webview2-com).
+# debug = 1 mantiene info di debug sufficienti per il debugger, ma elimina
+# i metadati completi (level 2, il default) che sono il principale consumo
+# di RAM in fase di codegen su crate di bindings di queste dimensioni.
+# codegen-units = 256 spezzetta la compilazione in moduli più piccoli e
+# leggeri invece di pochi moduli enormi con un singolo picco di memoria alto.
+[profile.dev]
+debug = 1
+codegen-units = 256

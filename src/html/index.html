@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval';">
+    <title>Phatos Lab v2.0</title>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Panello Catalog (sinistra) -->
+        <aside id="catalog-panel" class="panel left-panel">
+            <div id="catalog-tree"></div>
+            <div id="catalog-grid"></div>
+        </aside>
+
+        <!-- Area principale editing (centro) -->
+        <main id="main-editor" class="panel main-panel">
+            <div id="canvas-container">
+                <canvas id="main-canvas"></canvas>
+            </div>
+            <!-- Filmstrip principale in fondo -->
+            <div id="filmstrip" class="filmstrip"></div>
+        </main>
+
+        <!-- Panello Regolazioni (destra) -->
+        <aside id="adjustments-panel" class="panel right-panel">
+            <div id="histogram-container">
+                <canvas id="histogram"></canvas>
+            </div>
+            <div id="adjustments-controls"></div>
+        </aside>
+    </div>
+
+    <!-- Script di avvio -->
+    <script src="../js/tauriBridge.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+</html>

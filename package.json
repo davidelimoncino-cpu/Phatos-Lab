@@ -1,0 +1,16 @@
+{
+  "name": "phatos-lab",
+  "version": "2.0.0",
+  "description": "Phatos Lab v2.0 - Editor RAW professionale basato su Tauri 2 + Rust",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  },
+  "author": "Phatos Lab",
+  "license": "MIT",
+  "private": true
+}

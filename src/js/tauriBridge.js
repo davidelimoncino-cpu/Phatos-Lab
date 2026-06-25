@@ -4,8 +4,10 @@
  * Tutti i commenti in italiano
  */
 
+import { invoke as tauriInvoke } from '@tauri-apps/api/core';
+
 // Verifica se siamo in ambiente Tauri
-const isTauri = typeof window.__TAURI__ !== 'undefined';
+const isTauri = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
 
 /**
  * Invoca un comando Rust dal frontend
@@ -21,7 +23,7 @@ export async function invokeCommand(command, args = {}) {
 
     try {
         // API Tauri 2 - invoke dei comandi Rust
-        const result = await window.__TAURI__.core.invoke(command, args);
+        const result = await tauriInvoke(command, args);
         return result;
     } catch (error) {
         console.error(`Errore invocando comando ${command}:`, error);

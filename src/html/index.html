@@ -17,8 +17,71 @@
 
         <!-- Area principale editing (centro) -->
         <main id="main-editor" class="panel main-panel">
+            <!-- Toolbar zoom -->
+            <div id="zoom-toolbar" class="zoom-toolbar">
+                <button id="fit-screen-btn" class="zoom-btn" title="Fit to Screen">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M15 3l2.3 2.3-2.89 2.87 1.42 1.42L18 6.7V9h5V4l-2.1 2.1zM4 21l-2.3-2.3 2.89-2.87-1.42-1.42L6 17.3V15H1v5l2.1-2.1zM21 15l-2.3-2.3-2.87 2.89-1.42-1.42 2.87-2.89H15V21h5l-2.1-2.1zM3 9l2.3 2.3 2.87-2.89 1.42 1.42-2.87 2.89H9V3H4l2.1 2.1z"/>
+                    </svg>
+                </button>
+                <button id="zoom-100-btn" class="zoom-btn" title="100%">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                </button>
+                <span id="zoom-level-display" class="zoom-level">100%</span>
+            </div>
+            
             <div id="canvas-container">
                 <canvas id="main-canvas"></canvas>
+                <!-- Overlay crop/rotazione -->
+                <div id="crop-overlay" class="crop-overlay" style="display: none;">
+                    <div id="crop-handle-nw" class="crop-handle nw"></div>
+                    <div id="crop-handle-n" class="crop-handle n"></div>
+                    <div id="crop-handle-ne" class="crop-handle ne"></div>
+                    <div id="crop-handle-e" class="crop-handle e"></div>
+                    <div id="crop-handle-se" class="crop-handle se"></div>
+                    <div id="crop-handle-s" class="crop-handle s"></div>
+                    <div id="crop-handle-sw" class="crop-handle sw"></div>
+                    <div id="crop-handle-w" class="crop-handle w"></div>
+                    <!-- Linee guida raddrizzamento -->
+                    <div id="straighten-guide" class="straighten-guide" style="display: none;"></div>
+                </div>
+            </div>
+            
+            <!-- Toolbar strumenti editing -->
+            <div id="edit-toolbar" class="edit-toolbar" style="display: none;">
+                <button id="crop-btn" class="edit-tool-btn" title="Crop">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17 15h2V7c0-1.1-.9-2-2-2H9v2h8v8zM7 17V1H5v4H1v2h4v10c0 1.1.9 2 2 2h10v4h2v-4h4v-2H7z"/>
+                    </svg>
+                </button>
+                <button id="rotate-left-btn" class="edit-tool-btn" title="Rotazione -90Â°">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7.11 8.53L5.7 7.11C4.8 8.27 4.24 9.61 4.07 11h2.02c.14-.87.49-1.72 1.02-2.47zM6.09 13H4.07c.17 1.39.72 2.73 1.62 3.89l1.41-1.42c-.52-.75-.87-1.59-1.01-2.47zm1.01 5.32c1.16.9 2.51 1.44 3.9 1.61V17.9c-.87-.15-1.71-.49-2.46-1.03L7.1 18.32zM13 4.07V1L8.45 5.55 13 10V6.09c2.84.48 5 2.94 5 5.91s-2.16 5.43-5 5.91v2.02c3.95-.49 7-3.85 7-7.93s-3.05-7.44-7-7.93z"/>
+                    </svg>
+                </button>
+                <button id="rotate-right-btn" class="edit-tool-btn" title="Rotazione +90Â°">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M15.55 5.55L11 1v3.07C7.06 4.56 4 7.92 4 12s3.05 7.44 7 7.93v-2.02c-2.84-.48-5-2.94-5-5.91s2.16-5.43 5-5.91V10l4.55-4.45zM19.93 11c-.17-1.39-.72-2.73-1.62-3.89l-1.42 1.42c.54.75.88 1.6 1.02 2.47h2.02zM13 17.9v2.02c1.39-.17 2.74-.71 3.9-1.61l-1.44-1.44c-.75.54-1.59.89-2.46 1.03zM17.89 13h2.02c-.17 1.39-.72 2.73-1.62 3.89l-1.42-1.42c.54-.75.88-1.6 1.02-2.47z"/>
+                    </svg>
+                </button>
+                <button id="straighten-btn" class="edit-tool-btn" title="Raddrizzamento guidato">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+                    </svg>
+                </button>
+                <button id="white-balance-btn" class="edit-tool-btn" title="Bilanciamento bianco contagocce">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.71 5.63l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-3.12 3.12-1.93-1.91-1.41 1.41 1.42 1.42L3 16.25V21h4.75l8.92-8.92 1.42 1.42 1.41-1.41-1.92-1.92 3.12-3.12c.4-.4.4-1.03.01-1.42zM5.21 19.63l-1.41-1.41L12.79 9.23l1.41 1.41-8.99 8.99z"/>
+                    </svg>
+                </button>
+                <button id="apply-crop-btn" class="edit-tool-btn primary" title="Applica crop" style="display: none;">
+                    âœ“ Applica
+                </button>
+                <button id="cancel-crop-btn" class="edit-tool-btn" title="Annulla crop" style="display: none;">
+                    âœ• Annulla
+                </button>
             </div>
             <!-- Filmstrip principale in fondo -->
             <div id="filmstrip" class="filmstrip"></div>
@@ -34,7 +97,6 @@
     </div>
 
     <!-- Script di avvio -->
-    <script src="../js/tauriBridge.js"></script>
-    <script src="../js/app.js"></script>
+    <script type="module" src="../js/app.js"></script>
 </body>
 </html>

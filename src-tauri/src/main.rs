@@ -23,6 +23,21 @@ fn main() {
             commands::export_image_jpeg,
             commands::export_image_webp,
             commands::export_image_png,
+            commands::apply_develop_pipeline,
+            commands::apply_crop,
+            commands::apply_rotation,
+            commands::add_history_entry,
+            commands::get_image_history,
+            commands::update_image_develop_params,
+            commands::create_snapshot,
+            commands::get_image_snapshots,
+            commands::delete_snapshot,
+            commands::restore_snapshot,
+            commands::create_virtual_copy,
+            commands::get_virtual_copies,
+            commands::update_virtual_copy_params,
+            commands::delete_virtual_copy,
+            commands::rename_virtual_copy,
         ])
         .run(tauri::generate_context!())
         .expect("Errore durante l'avvio di Tauri");

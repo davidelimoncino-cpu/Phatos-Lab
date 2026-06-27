@@ -15,5 +15,8 @@
   },
   "author": "Phatos Lab",
   "license": "MIT",
-  "private": true
+  "private": true,
+  "dependencies": {
+    "@tauri-apps/api": "^2.11.1"
+  }
 }

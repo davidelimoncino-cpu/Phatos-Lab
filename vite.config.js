@@ -3,18 +3,18 @@ import { resolve } from 'path';
 
 export default defineConfig({
   // Root directory - dove cercare index.html
-  root: 'src/html',
+  root: 'src',
   // Directory per asset statici
-  publicDir: '../public',
+  publicDir: resolve(__dirname, 'public'),
   resolve: {
     alias: {
-      '/js': resolve('src/js'),
+      '/js': resolve(__dirname, 'src/js'),
     },
   },
   // Build configuration
   build: {
     // Output directory (relativo alla root del progetto)
-    outDir: '../dist',
+    outDir: resolve(__dirname, 'dist'),
     // Empty outDir before build
     emptyOutDir: true,
     // Generate source maps
